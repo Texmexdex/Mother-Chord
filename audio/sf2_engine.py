@@ -134,8 +134,8 @@ class SF2Engine:
                         self.default_sf_path = path
                         print(f"[SF2 ENGINE] Loaded default SF2: {f}")
                         return
-                    except:
-                        pass
+                    except Exception as e:
+                        print(f"[SF2 ENGINE] Failed to load {f}: {e}")
         
         print("[SF2 ENGINE] WARNING: No default SoundFont found - audio may not work")
         print("[SF2 ENGINE] Set DEFAULT_SOUNDFONT in config.py or place SF2 files in Backend/soundfonts/")
@@ -272,12 +272,15 @@ class SF2Engine:
                     # Try bank 128 first (standard GM percussion)
                     try:
                         self.fs.program_select(9, self.default_sfid, 128, 0)
-                    except:
+                    except Exception as e:
                         # Some soundfonts use bank 0 for drums on channel 10
+                        print(f"[SF2 ENGINE] Drum kit bank 128 not available ({e}); "
+                              f"FALLBACK: trying bank 0 preset 0 for drums")
                         try:
                             self.fs.program_select(9, self.default_sfid, 0, 0)
-                        except:
-                            pass
+                        except Exception as e2:
+                            print(f"[SF2 ENGINE] ERROR: no drum kit could be selected ({e2}) - drums will not "
+                                  f"sound right. Use a General MIDI SoundFont that has a percussion bank (128).")
                 
                 self.fs.cc(9, 7, 100)  # Drum volume
                 self.fs.cc(9, 11, 100)  # Drum expression

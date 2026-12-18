@@ -400,5 +400,8 @@ class TrackMixer(QWidget):
                     )
                     track.bank = bank
                     track.preset = preset
-                except Exception:
-                    pass
+                except Exception as e:
+                    msg = (f"Could not switch {track_name} to bank {bank} preset {preset}: {e} "
+                           f"- it keeps its previous sound")
+                    print(f"[MIXER] {msg}")
+                    self.status_label.setText(msg)

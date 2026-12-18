@@ -187,8 +187,11 @@ class DSLParser:
                             b = b.strip()
                             if b:
                                 drums.hits.append(DrumHit(drum=drum, start=bar_start + float(b)-1, velocity=0.8))
-                    except ValueError:
-                        pass
+                    except ValueError as e:
+                        msg = (f"Drum '{drum}' in bar {bar_idx + 1}: beat list '{beats_str}' is not numbers "
+                               f"({e}); hits from the bad entry on were dropped")
+                        self.warnings.append(msg)
+                        print(f"[PARSER] WARNING: {msg}")
         
         return drums
     

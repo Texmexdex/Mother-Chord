@@ -752,7 +752,11 @@ class MotherChordWindow(QMainWindow):
         if song:
             self.song = song
             self._load_song(song)
-            self.status_bar.showMessage(f"Loaded: {song.title}")
+            if warnings:
+                self.status_bar.showMessage(
+                    f"Loaded: {song.title} - {len(warnings)} warning(s): {warnings[0]}")
+            else:
+                self.status_bar.showMessage(f"Loaded: {song.title}")
 
     def _load_song(self, song: Song):
         """Load song into UI."""
